@@ -140,6 +140,14 @@ class PatientDetailScreen extends StatelessWidget {
                             label: 'Temperature',
                             value:
                                 '${patient.temperature.toStringAsFixed(1)}°C'),
+                        _InfoRow(
+                            label: 'Bottle Weight',
+                            value:
+                                '${(patient.bottleWeightGrams ?? 0).toStringAsFixed(0)} g'),
+                        _InfoRow(
+                            label: 'Saline Volume',
+                            value:
+                                '${(patient.salineVolumeMl ?? 0).toStringAsFixed(0)} mL'),
                         _InfoRow(label: 'Valve Mode', value: patient.valveMode),
                         _InfoRow(label: 'Device ID', value: patient.id),
                         _InfoRow(

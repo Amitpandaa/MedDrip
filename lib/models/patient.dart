@@ -4,6 +4,8 @@ class Patient {
   final String bed;
   final String ward;
   double salineLevel;
+  double? bottleWeightGrams;
+  double? salineVolumeMl;
   int dripRate;
   double temperature;
   String valveMode;
@@ -15,6 +17,8 @@ class Patient {
     required this.bed,
     required this.ward,
     required this.salineLevel,
+    this.bottleWeightGrams = 0,
+    this.salineVolumeMl = 0,
     required this.dripRate,
     required this.temperature,
     required this.valveMode,

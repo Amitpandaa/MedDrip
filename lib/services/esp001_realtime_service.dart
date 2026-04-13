@@ -7,11 +7,18 @@ class Esp001RealtimeData {
   final int dripRate;
   final double temperature;
   final String valveMode;
+  final double bottleWeightGrams;
+
+  // For saline, 1 g ~= 1 mL at room temperature.
+  static const double salineDensityGPerMl = 1.0;
+
+  double get salineVolumeMl => bottleWeightGrams / salineDensityGPerMl;
 
   const Esp001RealtimeData({
     required this.dripRate,
     required this.temperature,
     required this.valveMode,
+    required this.bottleWeightGrams,
   });
 }
 
@@ -120,6 +127,7 @@ class Esp001RealtimeService {
             dripRate: 0,
             temperature: 0,
             valveMode: 'Auto',
+            bottleWeightGrams: 0,
           );
         }
 
@@ -132,9 +140,10 @@ class Esp001RealtimeService {
             dripRate: _toInt(data['DripRate']),
             temperature: _toDouble(data['Temp']),
             valveMode: _toValveMode(data['Valve']),
+            bottleWeightGrams: _extractBottleWeightGrams(data),
           );
           print(
-              '[ESP001] ✓ Converted: dripRate=${result.dripRate}, temp=${result.temperature}, valve=${result.valveMode}');
+              '[ESP001] ✓ Converted: dripRate=${result.dripRate}, temp=${result.temperature}, valve=${result.valveMode}, bottleWeight=${result.bottleWeightGrams} g, volume=${result.salineVolumeMl} mL');
           return result;
         }
 
@@ -144,6 +153,7 @@ class Esp001RealtimeService {
           dripRate: 0,
           temperature: 0,
           valveMode: 'Auto',
+          bottleWeightGrams: 0,
         );
       } catch (e, stack) {
         print('[ESP001] ERROR parsing data: $e\n$stack');
@@ -156,6 +166,7 @@ class Esp001RealtimeService {
         dripRate: 0,
         temperature: 0,
         valveMode: 'Auto',
+        bottleWeightGrams: 0,
       );
     });
   }
@@ -200,5 +211,27 @@ class Esp001RealtimeService {
     if (normalized == 'open') return 'Open';
     if (normalized == 'close' || normalized == 'closed') return 'Close';
     return 'Auto';
+  }
+
+  double _extractBottleWeightGrams(Map<String, dynamic> data) {
+    const possibleKeys = [
+      'Weight',
+      'weight',
+      'Load',
+      'load',
+      'BottleWeight',
+      'bottleWeight',
+      'BottleWeightGrams',
+      'bottleWeightGrams',
+      'salineWeight',
+    ];
+
+    for (final key in possibleKeys) {
+      if (data.containsKey(key)) {
+        return _toDouble(data[key]);
+      }
+    }
+
+    return 0;
   }
 }

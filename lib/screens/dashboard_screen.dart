@@ -222,7 +222,8 @@ class _PatientCard extends StatelessWidget {
               Row(
                 children: [
                   _StatBox(
-                      value: '${patient.salineLevel.toStringAsFixed(0)}%',
+                      value:
+                          '${(patient.salineVolumeMl ?? 0).toStringAsFixed(0)} mL',
                       label: 'Saline'),
                   const SizedBox(width: 6),
                   _StatBox(value: '${patient.dripRate}', label: 'drops/min'),
@@ -231,6 +232,17 @@ class _PatientCard extends StatelessWidget {
                       value: '${patient.temperature.toStringAsFixed(1)}°',
                       label: 'Temp°C'),
                 ],
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Bottle load: ${(patient.bottleWeightGrams ?? 0).toStringAsFixed(0)} g',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF64748B),
+                  ),
+                ),
               ),
             ],
           ),

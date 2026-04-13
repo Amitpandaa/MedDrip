@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _espSubscription = _realtimeService.watchData().listen(
       (realtime) {
         debugPrint(
-            '[HOME] ✓ Stream event received: dripRate=${realtime.dripRate}, temp=${realtime.temperature}, valve=${realtime.valveMode}');
+            '[HOME] ✓ Stream event received: dripRate=${realtime.dripRate}, temp=${realtime.temperature}, valve=${realtime.valveMode}, weight=${realtime.bottleWeightGrams} g, volume=${realtime.salineVolumeMl} mL');
         if (!mounted) {
           debugPrint('[HOME] Widget not mounted, skipping update');
           return;
@@ -66,6 +66,11 @@ class _HomeScreenState extends State<HomeScreen> {
           patient.dripRate = realtime.dripRate;
           patient.temperature = realtime.temperature;
           patient.valveMode = realtime.valveMode;
+          patient.bottleWeightGrams = realtime.bottleWeightGrams;
+          patient.salineVolumeMl = realtime.salineVolumeMl;
+          patient.salineLevel = ((patient.salineVolumeMl ?? 0) / 500 * 100)
+              .clamp(0, 100)
+              .toDouble();
           _lastUpdate = DateTime.now();
           _realtimeStatus = RealtimeStatus.connected;
           patient.dripHistory.add(realtime.dripRate.toDouble());
@@ -181,4 +186,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
