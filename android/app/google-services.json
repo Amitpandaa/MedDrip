@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "642566833151",
+    "firebase_url": "https://meddrip18-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "meddrip18",
+    "storage_bucket": "meddrip18.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:642566833151:android:49d013250dc5dd43c45dca",
+        "android_client_info": {
+          "package_name": "com.example.meddrip"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDY3dxM0t3al-bYZtElmPR7mmDd0JvaBqA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
